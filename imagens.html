@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1216786-1 - Gabriel Viana de Almeida - Contato</title>
+  <style>
+    :root {
+      --primary-color: #194756;
+      --secondary-color: #003470;
+      --accent-color: rgba(204, 0, 0, 0.4);
+      --accent-hover: rgba(204, 0, 0, 0.7);
+      --background: #e0e0e0;
+      --card-bg: #fff;
+      --text-color: #333;
+      --link-color: #fff;
+      --link-hover: #ddd;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text-color);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary-color);
+      padding: 1rem 0;
+      color: var(--link-color);
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    nav a {
+      color: var(--link-color);
+      text-decoration: none;
+      font-weight: bold;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    nav a:hover, nav a:focus {
+      background: var(--link-hover);
+      outline: 2px solid var(--link-hover);
+    }
+
+    nav a.active {
+      background: var(--secondary-color);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--primary-color);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 600px) {
+      .galeria {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+
+    .imagem-card {
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--card-bg);
+      box-shadow: 0 3px 8px var(--accent-color);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .imagem-card:hover, .imagem-card:focus {
+      box-shadow: 0 6px 15px var(--accent-hover);
+      transform: translateY(-5px);
+      outline: 2px solid var(--secondary-color);
+    }
+
+    .imagem-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .imagem-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .imagem-legenda {
+      padding: 10px;
+      color: var(--secondary-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-top: 1px solid #ddd;
+    }
+
+    /* Modal para imagens */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 8px;
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="links.html">Links</a></li>
+        <li><a href="imagens.html">Imagens</a></li>
+        <li><a href="fale_conosco.html" class="active" aria-current="page">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Galeria de Atividades da Academia</h1>
+    <section class="galeria" aria-label="Galeria de imagens de atividades físicas">
+      <div class="imagem-card" tabindex="0" data-img="imagens/musculacao.png" data-alt="Pessoa treinando musculação em equipamentos de academia">
+        <img src="imagens/musculacao.png" alt="Pessoa treinando musculação em equipamentos de academia">
+        <div class="imagem-legenda">Musculação</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/esteira.png" data-alt="Pessoa correndo em esteira elétrica">
+        <img src="imagens/esteira.png" alt="Pessoa correndo em esteira elétrica">
+        <div class="imagem-legenda">Corrida na Esteira</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/treino.funcional.png" data-alt="Grupo realizando treino funcional com exercícios variados">
+        <img src="imagens/treino.funcional.png" alt="Grupo realizando treino funcional com exercícios variados">
+        <div class="imagem-legenda">Treino Funcional</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/levantamento.de.peso.png" data-alt="Atleta levantando pesos pesados">
+        <img src="imagens/levantamento.de.peso.png" alt="Atleta levantando pesos pesados">
+        <div class="imagem-legenda">Levantamento de Peso</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/yoga.png" data-alt="Pessoa praticando yoga e alongamento em tapete">
+        <img src="imagens/yoga.png" alt="Pessoa praticando yoga e alongamento em tapete">
+        <div class="imagem-legenda">Yoga e Alongamento</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/boxe.png" data-alt="Treinador ensinando boxe a aluno">
+        <img src="imagens/boxe.png" alt="Treinador ensinando boxe a aluno">
+        <div class="imagem-legenda">Treino de Boxe</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/pulando.corda.png" data-alt="Pessoa pulando corda em ritmo intenso">
+        <img src="imagens/pulando.corda.png" alt="Pessoa pulando corda em ritmo intenso">
+        <div class="imagem-legenda">Pulando Corda</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/lavantamento2.png" data-alt="Exercícios de treinamento de braços com halteres">
+        <img src="imagens/lavantamento2.png" alt="Exercícios de treinamento de braços com halteres">
+        <div class="imagem-legenda">Treino de Braços</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/equipamentos.modernos.png" data-alt="Equipamentos modernos de academia, como máquinas de cardio">
+        <img src="imagens/equipamentos.modernos.png" alt="Equipamentos modernos de academia, como máquinas de cardio">
+        <div class="imagem-legenda">Equipamentos Modernos</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/aulas.em.grupo.png" data-alt="Aula em grupo de fitness com instrutor">
+        <img src="imagens/aulas.em.grupo.png" alt="Aula em grupo de fitness com instrutor">
+        <div class="imagem-legenda">Aulas em Grupo</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/abdominal.png" data-alt="Pessoa fazendo exercícios abdominais no chão">
+        <img src="imagens/abdominal.png" alt="Pessoa fazendo exercícios abdominais no chão">
+        <div class="imagem-legenda">Exercícios Abdominais</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/relaxar.png" data-alt="Sala de descanso com cadeiras e ambiente relaxante">
+        <img src="imagens/relaxar.png" alt="Sala de descanso com cadeiras e ambiente relaxante">
+        <div class="imagem-legenda">Sala de Descanso</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/kids.png" data-alt="Área infantil com brinquedos e supervisão">
+        <img src="imagens/kids.png" alt="Área infantil com brinquedos e supervisão">
+        <div class="imagem-legenda">Área Infantil</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/vista.png" data-alt="Vista externa da academia com fachada moderna">
+        <img src="imagens/vista.png" alt="Vista externa da academia com fachada moderna">
+        <div class="imagem-legenda">Vista da Academia</div>
+      </div>
+      <div class="imagem-card" tabindex="0" data-img="imagens/nutri.png" data-alt="Consultoria nutricional com profissional e cliente">
+        <img src="imagens/nutri.png" alt="Consultoria nutricional com profissional e cliente">
+        <div class="imagem-legenda">Consultoria Nutricional</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modal-img" src="" alt="">
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modal-img');
+    const cards = document.querySelectorAll('.imagem-card');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const imgSrc = card.dataset.img;
+        const imgAlt = card.dataset.alt;
+        modalImg.src = imgSrc;
+        modalImg.alt = imgAlt;
+        modal.style.display = 'flex';
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          card.click();
+        }
+      });
+    });
+
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
